@@ -10,13 +10,11 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
-	return NULL;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	return NULL;
 }
 
 void free(void *ptr)
@@ -26,12 +24,10 @@ void free(void *ptr)
 
 void *realloc(void *ptr, size_t size)
 {
-	/* TODO: Implement realloc(). */
-	return NULL;
+    /* TODO: Implement realloc(). */
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	return NULL;
 }
