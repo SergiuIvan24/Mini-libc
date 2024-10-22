@@ -42,26 +42,10 @@ struct statx {
 
 int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
-	/* TODO: Implement fstatat_statx(). Use statx and makedev above. */
-	struct statx statx_buf;
-    int ret = syscall(__NR_statx, fd, path, flag, 0, &statx_buf);
-    if (ret < 0) {
-        return -1;
-    }
-    st->st_dev = makedev(statx_buf.stx_dev_major, statx_buf.stx_dev_minor);
-    st->st_ino = statx_buf.stx_ino;
-    st->st_mode = statx_buf.stx_mode;
-    st->st_nlink = statx_buf.stx_nlink;
-    st->st_uid = statx_buf.stx_uid;
-    st->st_gid = statx_buf.stx_gid;
-    st->st_size = statx_buf.stx_size;
-    st->st_atime = statx_buf.stx_atime.tv_sec;
-    st->st_mtime = statx_buf.stx_mtime.tv_sec;
-    st->st_ctime = statx_buf.stx_ctime.tv_sec;
     return 0;
 }
 
 int fstatat(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
-	return fstatat_statx(fd, path, st, flag);
+	return 0;
 }

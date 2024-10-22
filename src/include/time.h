@@ -5,10 +5,10 @@
 extern "C" {
 #endif
 
-#include <stddef.h> 
+#include <stddef.h>
 
 struct timespec {
-    long tv_sec;  
+    long tv_sec;
     long tv_nsec;
 };
 

@@ -10,13 +10,20 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
-	return NULL;
+	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if(mem_list_num_items() == 0){
+		mem_list_init();
+	}
+	mem_list_add(ptr, size);
+    return ptr;
 }
 
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	return NULL;
+	void *ptr = malloc(nmemb * size);
+	memset(ptr, 0, nmemb * size);
+	return ptr;
 }
 
 void free(void *ptr)
