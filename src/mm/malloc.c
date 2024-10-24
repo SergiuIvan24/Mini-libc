@@ -29,16 +29,29 @@ void *calloc(size_t nmemb, size_t size)
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
+	struct mem_list *list_elem = mem_list_find(ptr);
+    if (list_elem != NULL) {
+        munmap(list_elem->start, list_elem->len);
+        mem_list_del(ptr);
+    }
 }
 
 void *realloc(void *ptr, size_t size)
 {
     /* TODO: Implement realloc(). */
-	return NULL;
+	struct mem_list *list_elem = mem_list_find(ptr);
+    if (list_elem == NULL) {
+        return NULL;
+    }
+    void *new_ptr = malloc(size);
+    memcpy(new_ptr, ptr, list_elem->len);
+    free(ptr);
+	list_elem = new_ptr;
+    return new_ptr;
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	return NULL;
+	return realloc(ptr, nmemb * size);
 }
